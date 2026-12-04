@@ -1,79 +1,87 @@
-import { MouseEvent, useCallback, useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import "./App.css";
-import ImageComponent from "./ImageComponent";
-import Popup from "./Popup";
+import { track } from "./analytics";
+import { BrowseGame } from "./BrowseGame";
+import { enterFullscreen, exitFullscreen } from "./browser";
+import { UI } from "./i18n";
+import { builtInItem, IMAGES, photoItem } from "./images";
+import { ParentButton } from "./ParentButton";
+import { ParentMenu } from "./ParentMenu";
+import { usePhotos } from "./photos";
+import { QuizGame } from "./QuizGame";
+import { useSettings } from "./settings";
+import { stopAudio, unlockAudio } from "./speech";
+import { StartScreen } from "./StartScreen";
 
 function App() {
-  // const counter = useKeyCounter();
-  const [showPopup, setShowPopup] = useState(true);
+  const [settings, update] = useSettings();
+  const { photos, add, remove } = usePhotos();
+  const [playing, setPlaying] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const s = UI[settings.lang];
 
-  const handleButtonClick = (event: MouseEvent<HTMLButtonElement>) => {
-    setShowPopup(false);
+  useEffect(() => {
+    document.documentElement.lang = settings.lang;
+  }, [settings.lang]);
+
+  // What the game shows: the chosen categories, plus the parent's photos.
+  const items = useMemo(() => {
+    const { lang, categories } = settings;
+    const builtIns = IMAGES.filter((i) => categories.includes(i.category)).map((i) =>
+      builtInItem(i, lang)
+    );
+    const mine = categories.includes("mine")
+      ? photos.map((p) => photoItem(p.id, p.name, p.url, lang))
+      : [];
+    const all = [...builtIns, ...mine];
+    return all.length ? all : IMAGES.map((i) => builtInItem(i, lang));
+  }, [settings, photos]);
+
+  const start = () => {
+    unlockAudio(); // must happen inside this click for iPhone/iPad
+    enterFullscreen();
+    track("game_start", { mode: settings.mode, lang: settings.lang });
+    setPlaying(true);
   };
+
+  const openMenu = () => {
+    stopAudio();
+    setMenuOpen(true);
+  };
+
+  const leave = () => {
+    stopAudio();
+    exitFullscreen();
+    setMenuOpen(false);
+    setPlaying(false);
+  };
+
+  const Game = settings.mode === "quiz" ? QuizGame : BrowseGame;
 
   return (
     <div className="App">
-      {showPopup && (
-        <Popup
-          title="Spacebar Game"
-          buttonText="Start"
-          onClick={handleButtonClick}
-        />
+      {playing ? (
+        <>
+          <Game key={settings.mode} items={items} settings={settings} paused={menuOpen} />
+          <ParentButton label={s.holdForSettings} onOpen={openMenu} />
+        </>
+      ) : (
+        <StartScreen s={s} onStart={start} onOpenSettings={() => setMenuOpen(true)} />
       )}
-      {!showPopup && (
-        <section className="App-section">
-          <Game />
-        </section>
+      {menuOpen && (
+        <ParentMenu
+          s={s}
+          settings={settings}
+          update={update}
+          photos={photos}
+          addPhoto={add}
+          removePhoto={remove}
+          onClose={() => setMenuOpen(false)}
+          onLeave={playing ? leave : undefined}
+        />
       )}
     </div>
   );
-}
-
-function Game() {
-  const counter = useKeyCounter();
-  return (
-    <section className="App-section">
-      <ImageComponent index={counter} />
-    </section>
-  );
-}
-
-function useKeyCounter() {
-  const [counter, setCounter] = useState<number>(1);
-
-  const upHandler = useCallback((evt: KeyboardEvent) => {
-    if (evt.key === " ") {
-      setCounter((cnt) => (cnt === 109 ? 1 : cnt + 1));
-    }
-    if (evt.key === "ArrowLeft") {
-      setCounter((cnt) => (cnt > 1 ? cnt - 1 : cnt));
-    }
-  }, []);
-
-  const touchendHandler = useCallback((evt: TouchEvent) => {
-    setCounter((cnt) => (cnt === 109 ? 1 : cnt + 1));
-  }, []);
-
-  useEffect(() => {
-    // Preload the images
-    const imageSources = Array.from(
-      { length: 109 },
-      (_, i) => `/images/nature/${i + 1}img.png`
-    );
-    imageSources.forEach((src) => {
-      const img = new Image();
-      img.src = src;
-    });
-
-    window.addEventListener("keyup", upHandler);
-    window.addEventListener("touchend", touchendHandler);
-    return () => {
-      window.removeEventListener("keyup", upHandler);
-      window.removeEventListener("touchend", touchendHandler);
-    };
-  }, [upHandler, touchendHandler]);
-
-  return counter;
 }
 
 export default App;

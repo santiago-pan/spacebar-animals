@@ -1,0 +1,14 @@
+{
+  "en": {
+    "yes1": "Yes! Great job!",
+    "yes2": "You found it!",
+    "yes3": "Well done!",
+    "again": "Try again!"
+  },
+  "es": {
+    "yes1": "¡Sí! ¡Muy bien!",
+    "yes2": "¡Lo encontraste!",
+    "yes3": "¡Bravo!",
+    "again": "¡Prueba otra vez!"
+  }
+}
