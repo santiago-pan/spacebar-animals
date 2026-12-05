@@ -6,7 +6,7 @@ import { Strings } from "./i18n";
 // the parent menu (never during the game). The UTM tag lets those sites see
 // how many visitors came from here.
 const SITES = [
-  { id: "games", url: "https://games.pancarneiro.com/", icon: "🎮", color: "#4c9aff" },
+  { id: "games", url: "https://games.onepanfamily.com/", icon: "🎮", color: "#4c9aff" },
   { id: "edu", url: "https://learnwithedu.com/", icon: "🧠", color: "#e64980" },
 ] as const;
 

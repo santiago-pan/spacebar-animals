@@ -23,7 +23,7 @@ const en = {
   holdForSettings: "Hold for 2 seconds to open parent settings",
   moreTitle: "More to learn and play",
   more: {
-    games: { name: "More games", desc: "Maths, colours and memory games" },
+    games: { name: "More games", desc: "Maths, colours, memory and 2-player games" },
     edu: { name: "Learn with Edu", desc: "Quiz videos for curious kids" },
   },
 
@@ -81,7 +81,7 @@ const es: Strings = {
   holdForSettings: "Mantén pulsado 2 segundos para abrir los ajustes",
   moreTitle: "Más para aprender y jugar",
   more: {
-    games: { name: "Más juegos", desc: "Sumas, colores, memoria y más" },
+    games: { name: "Más juegos", desc: "Sumas, colores, memoria y juegos para dos" },
     edu: { name: "Learn with Edu", desc: "Vídeos de preguntas para niños curiosos" },
   },
 
