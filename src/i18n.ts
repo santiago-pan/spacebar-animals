@@ -21,6 +21,11 @@ const en = {
   feedback: "Ideas or problems? Tell me",
   credits: "Pictures by OpenMoji (CC BY-SA 4.0)",
   holdForSettings: "Hold for 2 seconds to open parent settings",
+  moreTitle: "More to learn and play",
+  more: {
+    games: { name: "More games", desc: "Maths, colours and memory games" },
+    edu: { name: "Learn with Edu", desc: "Quiz videos for curious kids" },
+  },
 
   menuTitle: "Parent settings",
   done: "Back to the game",
@@ -74,6 +79,11 @@ const es: Strings = {
   feedback: "¿Ideas o problemas? Cuéntamelo",
   credits: "Dibujos de OpenMoji (CC BY-SA 4.0)",
   holdForSettings: "Mantén pulsado 2 segundos para abrir los ajustes",
+  moreTitle: "Más para aprender y jugar",
+  more: {
+    games: { name: "Más juegos", desc: "Sumas, colores, memoria y más" },
+    edu: { name: "Learn with Edu", desc: "Vídeos de preguntas para niños curiosos" },
+  },
 
   menuTitle: "Ajustes para padres",
   done: "Volver al juego",

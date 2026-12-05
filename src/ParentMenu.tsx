@@ -6,6 +6,7 @@ import { Lang, LANGS, Strings } from "./i18n";
 import { builtInItem, Category, IMAGES } from "./images";
 import { PhotoWithUrl } from "./photos";
 import { Mode, Settings } from "./settings";
+import { MoreSites } from "./MoreSites";
 import { loadStats, resetStats } from "./stats";
 
 interface Props {
@@ -117,6 +118,7 @@ export function ParentMenu(props: Props) {
 
         <PhotoSection {...props} />
         <ProgressSection s={s} lang={settings.lang} photos={props.photos} />
+        <MoreSites s={s} variant="light" />
 
         <footer className="Menu-footer">
           <ShareButton s={s} />

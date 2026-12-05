@@ -3,6 +3,7 @@ import { track } from "./analytics";
 import { shareApp, useInstallPrompt } from "./browser";
 import { FEEDBACK_URL } from "./config";
 import { Strings } from "./i18n";
+import { MoreSites } from "./MoreSites";
 
 interface Props {
   s: Strings;
@@ -44,6 +45,7 @@ export function StartScreen({ s, onStart, onOpenSettings }: Props) {
           </button>
         </div>
       </div>
+      <MoreSites s={s} />
       <footer className="Start-footer">
         {FEEDBACK_URL && (
           <a
