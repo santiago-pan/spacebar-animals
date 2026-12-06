@@ -6,8 +6,8 @@ import { Strings } from "./i18n";
 // the parent menu (never during the game). The UTM tag lets those sites see
 // how many visitors came from here.
 const SITES = [
-  { id: "games", url: "https://games.onepanfamily.com/", icon: "🎮", color: "#4c9aff" },
-  { id: "edu", url: "https://learnwithedu.com/", icon: "🧠", color: "#e64980" },
+  { id: "games", url: "https://games.onepanfamily.com/", icon: "/brand/more-games.webp" },
+  { id: "edu", url: "https://learnwithedu.com/", icon: "/brand/learn-with-edu.webp" },
 ] as const;
 
 const withUtm = (url: string) => `${url}?utm_source=spacebar&utm_medium=referral`;
@@ -34,9 +34,7 @@ export function MoreSites({ s, variant = "dark" }: Props) {
               rel="noopener"
               onClick={() => track("more_sites_click", { site: site.id })}
             >
-              <span className="More-icon" style={{ background: site.color }} aria-hidden="true">
-                {site.icon}
-              </span>
+              <img className="More-icon" src={site.icon} alt="" width={52} height={52} />
               <span className="More-text">
                 <strong>{s.more[site.id].name}</strong>
                 <small>{s.more[site.id].desc}</small>

@@ -39,8 +39,8 @@ export default defineConfig({
         lang: "en",
         start_url: "/",
         display: "fullscreen",
-        background_color: "#282c34",
-        theme_color: "#282c34",
+        background_color: "#e9f1ff",
+        theme_color: "#e9f1ff",
         icons: [
           { src: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
           { src: "/icons/icon-512.png", sizes: "512x512", type: "image/png" },
@@ -52,7 +52,7 @@ export default defineConfig({
         // so it opens offline. Voice clips (about 5 MB for both languages) are
         // stored as they are played; offline, a missing clip falls back to the
         // device's own voice.
-        globPatterns: ["**/*.{js,css,html,ico,png,webp}"],
+        globPatterns: ["**/*.{js,css,html,ico,png,webp,woff2}"],
         globIgnores: ["social/**"], // link-preview images, not needed by the app
         runtimeCaching: [
           {
@@ -62,12 +62,6 @@ export default defineConfig({
               cacheName: "audio",
               expiration: { maxEntries: 600 },
             },
-          },
-          {
-            urlPattern: ({ url }) =>
-              url.origin === "https://fonts.googleapis.com" || url.origin === "https://fonts.gstatic.com",
-            handler: "StaleWhileRevalidate",
-            options: { cacheName: "fonts" },
           },
         ],
       },

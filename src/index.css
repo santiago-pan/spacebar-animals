@@ -1,25 +1,55 @@
+/* Look and feel shared with games.onepanfamily.com: Fredoka, a soft sky
+   background, white rounded cards and violet buttons with a 3D edge. */
+
+@font-face {
+  font-family: "Fredoka";
+  src: url("/fonts/fredoka.woff2") format("woff2-variations");
+  font-weight: 300 700;
+  font-display: swap;
+}
+
 :root {
-  --bg: #282c34;
-  --accent: #e8590c;
-  --accent-dark: #c2410c;
-  --ok: #2f9e44;
-  --text: #1f2328;
-  --muted: #5c636e;
+  --ink: #1f1a3d;
+  --ink-soft: #5d5880;
+  --violet: #7c4dff;
+  --violet-deep: #5a2ee6;
+  --pink: #ff5fa2;
+  --sun: #ffc83d;
+  --good: #2fbf71;
+  --good-deep: #22a05c;
+  --sky: #e9f1ff;
+  --line: #e6e3f5;
+  --card: #ffffff;
+  --shadow: 0 1px 2px rgba(31, 26, 61, 0.06), 0 8px 24px rgba(31, 26, 61, 0.08);
+  --shadow-lift: 0 2px 4px rgba(31, 26, 61, 0.08), 0 18px 40px rgba(31, 26, 61, 0.16);
+  --font: "Fredoka", ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
 }
 
 * {
   box-sizing: border-box;
 }
 
+html {
+  background: var(--sky);
+}
+
 body {
   margin: 0;
-  font-family: "Roboto", system-ui, sans-serif;
-  background: var(--bg);
-  color: var(--text);
+  font-family: var(--font);
+  color: var(--ink);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  background:
+    radial-gradient(60% 50% at 85% 15%, rgba(255, 200, 61, 0.3), transparent 60%),
+    radial-gradient(50% 45% at 10% 5%, rgba(124, 77, 255, 0.16), transparent 60%),
+    radial-gradient(60% 50% at 60% 95%, rgba(255, 95, 162, 0.14), transparent 60%),
+    var(--sky);
+  background-attachment: fixed;
   /* Toddler-proofing: no text selection, callouts, double-tap zoom or pull-to-refresh. */
   user-select: none;
   -webkit-user-select: none;
   -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
   overscroll-behavior: none;
 }
@@ -32,7 +62,14 @@ textarea {
 
 button {
   font: inherit;
+  color: inherit;
   cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--violet);
+  outline-offset: 3px;
+  border-radius: 12px;
 }
 
 /* ---------- Page text for parents (static, in index.html) ---------- */
@@ -47,27 +84,35 @@ body.playing .About {
 }
 
 .About {
-  max-width: 680px;
-  margin: 0 auto;
-  padding: 8px 20px 48px;
-  color: #c9ccd1;
+  max-width: 720px;
+  margin: 8px auto 48px;
+  padding: 32px clamp(20px, 5vw, 44px) 28px;
+  background: var(--card);
+  border-radius: 28px;
+  box-shadow: var(--shadow);
+  color: var(--ink-soft);
+  font-size: 17px;
   line-height: 1.6;
-  font-size: 16px;
+}
+
+@media (max-width: 760px) {
+  .About {
+    margin: 8px 12px 32px;
+  }
 }
 
 .About h2 {
-  color: #fff;
-  font-size: 26px;
-  line-height: 1.25;
-  margin: 0 0 12px;
-  padding-top: 32px;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  color: var(--ink);
+  font-size: clamp(1.6rem, 4vw, 2rem);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  margin: 0 0 14px;
 }
 
 .About h3 {
-  color: #fff;
-  font-size: 19px;
-  margin: 32px 0 8px;
+  color: var(--ink);
+  font-size: 1.3rem;
+  margin: 30px 0 8px;
 }
 
 .About p {
@@ -76,16 +121,21 @@ body.playing .About {
 
 .About strong,
 .About dt {
-  color: #fff;
+  color: var(--ink);
+  font-weight: 600;
 }
 
 .About ul {
   margin: 0;
-  padding-left: 20px;
+  padding-left: 22px;
 }
 
 .About li {
   margin-bottom: 6px;
+}
+
+.About li::marker {
+  color: var(--violet);
 }
 
 .About dl {
@@ -93,7 +143,6 @@ body.playing .About {
 }
 
 .About dt {
-  font-weight: 700;
   margin-top: 16px;
 }
 
@@ -102,13 +151,17 @@ body.playing .About {
 }
 
 .About a {
-  color: #ffa36b;
+  color: var(--violet);
+  font-weight: 500;
 }
 
 .About-footer {
-  margin-top: 40px;
+  margin-top: 32px;
   padding-top: 16px;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
-  font-size: 14px;
-  color: #9aa0aa;
+  border-top: 1px solid var(--line);
+  font-size: 15px;
+}
+
+.About-footer p {
+  margin: 0 0 6px;
 }

@@ -23,6 +23,8 @@ const en = {
   credits: "Pictures by OpenMoji (CC BY-SA 4.0)",
   holdForSettings: "Hold for 2 seconds to open parent settings",
   moreTitle: "More to learn and play",
+  homeLabel: "More games from One Pan Family",
+  pills: ["Free", "No ads", "English · Español"],
   more: {
     games: { name: "More games", desc: "Maths, colours, memory and 2-player games" },
     edu: { name: "Learn with Edu", desc: "Quiz videos for curious kids" },
@@ -81,6 +83,8 @@ const es: Strings = {
   credits: "Dibujos de OpenMoji (CC BY-SA 4.0)",
   holdForSettings: "Mantén pulsado 2 segundos para abrir los ajustes",
   moreTitle: "Más para aprender y jugar",
+  homeLabel: "Más juegos de One Pan Family",
+  pills: ["Gratis", "Sin anuncios", "Español · English"],
   more: {
     games: { name: "Más juegos", desc: "Sumas, colores, memoria y juegos para dos" },
     edu: { name: "Learn with Edu", desc: "Vídeos de preguntas para niños curiosos" },

@@ -122,3 +122,6 @@ Any static host works; just serve `build/` and make folders serve their `index.h
 - Pictures: [OpenMoji](https://openmoji.org/), the open-source emoji and icon project,
   licensed [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 - Voices: generated with [ElevenLabs](https://elevenlabs.io/).
+- Font: [Fredoka](https://fonts.google.com/specimen/Fredoka), licensed under the
+  [SIL Open Font License](https://openfontlicense.org/). The look matches the other
+  [One Pan Family Games](https://games.onepanfamily.com/).
