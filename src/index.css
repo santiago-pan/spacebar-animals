@@ -34,3 +34,81 @@ button {
   font: inherit;
   cursor: pointer;
 }
+
+/* ---------- Page text for parents (static, in index.html) ---------- */
+
+/* Keeps the text below the fold while the app loads. */
+#root {
+  min-height: 100vh;
+}
+
+body.playing .About {
+  display: none;
+}
+
+.About {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 8px 20px 48px;
+  color: #c9ccd1;
+  line-height: 1.6;
+  font-size: 16px;
+}
+
+.About h2 {
+  color: #fff;
+  font-size: 26px;
+  line-height: 1.25;
+  margin: 0 0 12px;
+  padding-top: 32px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.About h3 {
+  color: #fff;
+  font-size: 19px;
+  margin: 32px 0 8px;
+}
+
+.About p {
+  margin: 0 0 12px;
+}
+
+.About strong,
+.About dt {
+  color: #fff;
+}
+
+.About ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.About li {
+  margin-bottom: 6px;
+}
+
+.About dl {
+  margin: 0;
+}
+
+.About dt {
+  font-weight: 700;
+  margin-top: 16px;
+}
+
+.About dd {
+  margin: 4px 0 0;
+}
+
+.About a {
+  color: #ffa36b;
+}
+
+.About-footer {
+  margin-top: 40px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 14px;
+  color: #9aa0aa;
+}

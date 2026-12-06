@@ -24,6 +24,12 @@ function App() {
     document.documentElement.lang = settings.lang;
   }, [settings.lang]);
 
+  // The page text for parents (in index.html) is hidden during a game, so a
+  // child can't scroll to it.
+  useEffect(() => {
+    document.body.classList.toggle("playing", playing);
+  }, [playing]);
+
   // What the game shows: the chosen categories, plus the parent's photos.
   const items = useMemo(() => {
     const { lang, categories } = settings;

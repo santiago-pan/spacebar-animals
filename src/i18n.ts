@@ -6,6 +6,7 @@ export const LANGS: { code: Lang; label: string; speech: string }[] = [
 ];
 
 export function defaultLang(): Lang {
+  if (location.pathname.startsWith("/es")) return "es";
   return navigator.language?.toLowerCase().startsWith("es") ? "es" : "en";
 }
 

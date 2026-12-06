@@ -1,10 +1,33 @@
 import react from "@vitejs/plugin-react";
-import { defineConfig } from "vite";
+import { readFileSync } from "node:fs";
+import { defineConfig, Plugin } from "vite";
 import { VitePWA } from "vite-plugin-pwa";
+
+// Fills the <!--words:animal--> style placeholders in index.html and
+// es/index.html with the picture names from src/images.json, so the text
+// search engines read always matches what the game shows.
+function wordLists(): Plugin {
+  type Entry = { category: string; en: { name: string }; es: { name: string } };
+  const images: Entry[] = JSON.parse(readFileSync("src/images.json", "utf8"));
+  return {
+    name: "word-lists",
+    transformIndexHtml(html, ctx) {
+      const lang = ctx.path.startsWith("/es/") ? "es" : "en";
+      const locale = lang === "es" ? "es" : "en";
+      return html.replace(/<!--words:(\w+)-->/g, (_, category: string) => {
+        const names = [...new Set(images.filter((i) => i.category === category).map((i) => i[lang].name))];
+        names.sort((a, b) => a.localeCompare(b, locale));
+        const list = names.join(", ");
+        return list.charAt(0).toUpperCase() + list.slice(1);
+      });
+    },
+  };
+}
 
 export default defineConfig({
   plugins: [
     react(),
+    wordLists(),
     VitePWA({
       registerType: "autoUpdate",
       includeAssets: ["favicon.ico", "icons/apple-touch-icon.png"],
@@ -30,6 +53,7 @@ export default defineConfig({
         // stored as they are played; offline, a missing clip falls back to the
         // device's own voice.
         globPatterns: ["**/*.{js,css,html,ico,png,webp}"],
+        globIgnores: ["social/**"], // link-preview images, not needed by the app
         runtimeCaching: [
           {
             urlPattern: ({ url }) => url.pathname.startsWith("/audio/"),
@@ -50,6 +74,9 @@ export default defineConfig({
     }),
   ],
   // Keep CRA's output folder so `npm run deploy` (S3 sync of build/) is unchanged.
-  build: { outDir: "build" },
+  build: {
+    outDir: "build",
+    rollupOptions: { input: { main: "index.html", es: "es/index.html" } },
+  },
   server: { port: 3000 },
 });

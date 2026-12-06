@@ -71,6 +71,9 @@ npm run preview    # serve the production build locally
   [`src/images.json`](src/images.json).
 - Quiz praise phrases ("Well done!") are in [`src/phrases.json`](src/phrases.json).
 - Interface text for both languages is in [`src/i18n.ts`](src/i18n.ts).
+- The text for parents and search engines below the start screen is plain HTML in
+  [`index.html`](index.html) (English) and [`es/index.html`](es/index.html) (Spanish). The
+  lists of pictures in it are filled in from `src/images.json` when the site is built.
 
 ### Voice clips
 
@@ -96,6 +99,7 @@ Parent photos have no recorded clip, so the game uses the device's own voice for
 
 | Path | What it is |
 |---|---|
+| `index.html`, `es/index.html` | The English and Spanish pages: search and share tags, and the text for parents |
 | `src/App.tsx` | Screens, the list of pictures to show, start/leave |
 | `src/BrowseGame.tsx` | Picture-by-picture mode |
 | `src/QuizGame.tsx` | Find it! mode |
@@ -108,7 +112,9 @@ Parent photos have no recorded clip, so the game uses the device's own voice for
 ### Deploying
 
 The live site is a static build on S3 behind CloudFront: `npm run deploy` builds, syncs
-`build/` to the bucket and invalidates the cache. Any static host works; just serve `build/`.
+`build/` to the bucket and invalidates the cache. A small CloudFront Function,
+[`infra/cloudfront-index.js`](infra/cloudfront-index.js), serves `es/index.html` for `/es/`.
+Any static host works; just serve `build/` and make folders serve their `index.html`.
 
 ## Credits and licence
 
